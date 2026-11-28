@@ -23,7 +23,17 @@ namespace YMH219_SpeechApp
         /// <summary>Bilgisayarda kurulu konuşma tanıyıcılarını döndürür.</summary>
         public static List<RecognizerInfo> GetRecognizers()
         {
-            return new List<RecognizerInfo>(SpeechRecognitionEngine.InstalledRecognizers());
+            try
+            {
+                return new List<RecognizerInfo>(SpeechRecognitionEngine.InstalledRecognizers());
+            }
+            catch (Exception)
+            {
+                // Bazı Windows kurulumlarında (ör. konuşma dili paketi yoksa)
+                // tanıyıcı listesi okunamaz ve hata fırlatır. Boş liste döndürürüz,
+                // kullanıcı Dinlemeyi Başlat'a basınca anlaşılır mesaj görür.
+                return new List<RecognizerInfo>();
+            }
         }
 
         /// <summary>Seçilen tanıyıcı ile mikrofonu dinlemeye başlar.</summary>
